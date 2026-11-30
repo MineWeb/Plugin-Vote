@@ -84,13 +84,15 @@ class Website extends VoteAppModel
                     return true;
                 break;
             case 'SRV-PRIV':
-                // Check with API
-                $result = @file_get_contents("https://serveur-prive.net/api/v1/servers/{$website['data']['server_id']}/votes/$ip");
-                if ($result && ($result = json_decode($result, true))) {
-                    if (intval($result['success']) == 1)
-                        return true;
+                $token = rawurlencode($website['data']['server_id']);
+                $address = rawurlencode($ip);
+                $result = @file_get_contents("https://serveur-prive.net/api/v2/servers/$token/votes/$address");
+                if ($result === false) {
+                    return false;
                 }
-                break;
+
+                $data = json_decode($result, true);
+                return isset($data['vote']['voted_at']) && is_int($data['vote']['voted_at']);
             case 'TOPMINECRAFT-IO':
                 // Check with API
                 $result = @file_get_contents("https://topminecraft.io/api/vote/{$website['data']['server_id']}/$ip");
