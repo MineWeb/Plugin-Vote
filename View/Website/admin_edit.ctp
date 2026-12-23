@@ -115,6 +115,10 @@
                                         value="SERVEUR-TOP-FR" <?= (isset($website) && $website['type'] == 'SERVEUR-TOP-FR') ? 'selected' : '' ?>>
                                     https://serveur-top.fr/
                                 </option>
+                                <option data-inputs="server_id"
+                                        value="MINECRAFT-STATS" <?= (isset($website) && $website['type'] == 'MINECRAFT-STATS') ? 'selected' : '' ?>>
+                                    https://minecraft-stats.com/
+                                </option>
                             </select>
                         </div>
 
