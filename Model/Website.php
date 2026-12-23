@@ -163,6 +163,11 @@ class Website extends VoteAppModel
                 if ($result->success === true)
                     return true;
                 break;
+            case 'MINECRAFT-STATS':
+                $result = json_decode(@file_get_contents("https://api.minecraft-stats.com/api/v1/servers/{$website['data']['server_id']}/votes/check?ip=" . urlencode($ip)));
+                if (!empty($result->voted))
+                    return true;
+                break;
             default:
                 return true;
         }
